@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+PYTHON=${DEMUCS_PYTHON:-"$ROOT/.venv/bin/python"}
+
+if [ ! -x "$PYTHON" ]; then
+    echo "Demucs environment not found. Run scripts/install-termux-ubuntu.sh first." >&2
+    exit 1
+fi
+
+THREADS=${DEMUCS_THREADS:-$(nproc 2>/dev/null || printf '2')}
+if [ "$THREADS" -gt 4 ]; then
+    THREADS=4
+fi
+
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-$THREADS}
+export OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-$THREADS}
+export MKL_NUM_THREADS=${MKL_NUM_THREADS:-$THREADS}
+export MALLOC_ARENA_MAX=${MALLOC_ARENA_MAX:-2}
+export TORCH_HOME=${TORCH_HOME:-"$ROOT/.cache/torch"}
+
+exec "$PYTHON" -m demucs \
+    --device cpu \
+    --jobs 0 \
+    --segment "${DEMUCS_SEGMENT:-4}" \
+    --shifts 0 \
+    "$@"

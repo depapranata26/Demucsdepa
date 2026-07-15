@@ -5,7 +5,6 @@
 # LICENSE file in the root directory of this source tree.
 
 dependencies = ['dora-search', 'julius', 'lameenc', 'openunmix', 'pyyaml',
-                'torch', 'torchaudio', 'tqdm']
+                'soundfile', 'torch', 'tqdm']
 
 from demucs.pretrained import get_model
-

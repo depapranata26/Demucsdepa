@@ -22,8 +22,8 @@ See the end of this module (if __name__ == "__main__")
 
 import subprocess
 
+import soundfile as sf
 import torch as th
-import torchaudio as ta
 
 from dora.log import fatal
 from pathlib import Path
@@ -221,9 +221,10 @@ class Separator:
 
         if wav is None:
             try:
-                wav, sr = ta.load(str(track))
-            except RuntimeError as err:
-                errors["torchaudio"] = err.args[0]
+                audio, sr = sf.read(str(track), dtype="float32", always_2d=True)
+                wav = th.from_numpy(audio.T)
+            except (RuntimeError, OSError) as err:
+                errors["soundfile"] = str(err)
             else:
                 wav = convert_audio(wav, sr, self._samplerate, self._audio_channels)
 

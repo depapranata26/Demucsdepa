@@ -9,6 +9,7 @@ with your own models.
 """
 
 from hashlib import sha256
+import inspect
 from pathlib import Path
 import typing as tp
 
@@ -65,8 +66,16 @@ class RemoteRepo(ModelOnlyRepo):
             url = self._models[sig]
         except KeyError:
             raise ModelLoadingError(f'Could not find a pre-trained model with signature {sig}.')
-        pkg = torch.hub.load_state_dict_from_url(
-            url, map_location='cpu', check_hash=True)  # type: ignore
+        load_kwargs = {
+            "map_location": "cpu",
+            "check_hash": True,
+        }
+        if "weights_only" in inspect.signature(
+            torch.hub.load_state_dict_from_url
+        ).parameters:
+            # Released Demucs packages contain model class metadata, not only tensor weights.
+            load_kwargs["weights_only"] = False
+        pkg = torch.hub.load_state_dict_from_url(url, **load_kwargs)  # type: ignore
         return load_model(pkg)
 
     def list_model(self) -> tp.Dict[str, tp.Union[str, Path]]:

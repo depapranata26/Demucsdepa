@@ -56,7 +56,11 @@ def load_model(path_or_package, strict=False):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             path = path_or_package
-            package = torch.load(path, 'cpu')
+            load_kwargs = {"map_location": "cpu"}
+            if "weights_only" in inspect.signature(torch.load).parameters:
+                # Demucs checkpoints serialize their model class and constructor metadata.
+                load_kwargs["weights_only"] = False
+            package = torch.load(path, **load_kwargs)
     else:
         raise ValueError(f"Invalid type for {path_or_package}.")
 

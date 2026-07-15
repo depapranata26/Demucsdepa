@@ -17,7 +17,7 @@ DESCRIPTION = 'Music source separation in the waveform domain.'
 URL = 'https://github.com/facebookresearch/demucs'
 EMAIL = 'defossez@fb.com'
 AUTHOR = 'Alexandre Défossez'
-REQUIRES_PYTHON = '>=3.8.0'
+REQUIRES_PYTHON = '>=3.10'
 
 HERE = Path(__file__).parent
 
@@ -69,6 +69,11 @@ setup(
         # Trove classifiers
         # Full list: https://pypi.python.org/pypi?%3Aaction=list_classifiers
         'License :: OSI Approved :: MIT License',
+        'Programming Language :: Python :: 3.10',
+        'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
+        'Programming Language :: Python :: 3.14',
         'Topic :: Multimedia :: Sound/Audio',
         'Topic :: Scientific/Engineering :: Artificial Intelligence',
     ],

@@ -129,6 +129,7 @@ Advanced OS support are provided on the following page, **you must read the page
 - **If you are using Windows:** [Windows support](docs/windows.md).
 - **If you are using macOS:** [macOS support](docs/mac.md).
 - **If you are using Linux:** [Linux support](docs/linux.md).
+- **If you are using Ubuntu through Termux:** [Termux Ubuntu support](docs/termux-ubuntu.md).
 
 ### For machine learning scientists
 
